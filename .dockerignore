@@ -1,0 +1,21 @@
+node_modules/
+npm-debug.log
+.env
+.env.local
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
+
+# Build output
+admin/.next/
+admin/out/
+admin/build/
+
+# Ignore local volumes so Docker builds fresh
+uploads/
+sessions/
+backups/
+logs/

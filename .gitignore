@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+
+# Uploads & User Data
+uploads/
+!uploads/.gitkeep
+sessions/
+!sessions/.gitkeep
+
+# Backups
+backups/
+
+# Logs
+logs/
+*.log
+
+# Next.js Build
+admin/.next/
+admin/out/
+admin/build/
+
+# Coverage
+coverage/

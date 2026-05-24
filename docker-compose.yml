@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: shreejee-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: shreejee-api
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/shreejee-library
+      - ENVIRONMENT=production
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+      - ./sessions:/usr/src/app/sessions
+      - ./logs:/usr/src/app/logs
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+    container_name: shreejee-admin
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "3001:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+volumes:
+  mongo_data:
