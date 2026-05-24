@@ -38,7 +38,10 @@ const authLimiter = rateLimit({
 
 app.use(helmet());
 app.use(cors({
-  origin: "http://localhost:3000", // Next.js dev server default (or 3000)
+  origin: [
+    "http://localhost:3000",
+    "https://shreejee-library-bot.vercel.app"
+  ],
   credentials: true
 }));
 app.use(express.json());
